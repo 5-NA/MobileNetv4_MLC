@@ -1,0 +1,8 @@
+Export_and_optimize.py:性能优化文件，使用ONNX和TVM0.24dev0对MobileNetv4_conv_medium进行编译优化，生成动态链接库；
+MobileNetv4_Test.py:性能测试脚本，对使用TVM进行编译优化后的MobileNetv4进行性能测试；
+Nuclear_binding.py:大小核绑定文件，将动态链接库分别绑定在FTC664和FTC310，并进行性能测试；
+Only_Large_nuclear_binding.py:只进行FTC664/大核绑定文件，将动态链接库绑定在FTC664上，并进行性能测试；
+Auto_compile_batches.py:辅助文件，用于自动生成不同batchsize的动态链接库；
+Nonquantization_so:未进行量化前产生的相关文件，包括多个batchsize的动态链接库、多个动态链接库的自动调优日志和记录、编译调优产生的IR文件、只进行编译优化的Perf性能；
+mobilenetv4_conv_medium.e500_r224_in1k:原始MobileNetv4文件夹，包括模型框架、模型权重文件等；
+ImageNet:ImageNet数据集和标签；

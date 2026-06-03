@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '1990528':
+
+     11,686,904.56 msec task-clock                #    1.802 CPUs utilized          
+21,025,615,455,334      cycles                    #    1.799 GHz                    
+27,776,173,964,612      instructions              #    1.32  insn per cycle         
+12,201,266,439,757      cache-references          # 1044.012 M/sec                  
+   407,336,858,325      cache-misses              #    3.338 % of all cache refs    
+12,201,266,439,757      L1-dcache-loads           # 1044.012 M/sec                  
+   407,336,858,325      L1-dcache-load-misses     #    3.34% of all L1-dcache accesses
+
+    6485.627090454 seconds time elapsed
+

@@ -1,0 +1,317 @@
+2026-05-24 21:36:17 [INFO] [task_scheduler.cc:172] Initializing Task #45: "conv2d17"
+2026-05-24 21:36:17 [INFO] [task_scheduler.cc:45] 
+# from tvm.script import ir as I
+# from tvm.script import tir as T
+
+@I.ir_module
+class Module:
+    @T.prim_func
+    def main(lv55: T.Buffer((T.int64(1), T.int64(14), T.int64(14), T.int64(640)), "float32"), B: T.Buffer((T.int64(160), T.int64(1), T.int64(1), T.int64(640)), "float32"), conv2d_nhwc: T.Buffer((T.int64(1), T.int64(14), T.int64(14), T.int64(160)), "float32")):
+        T.func_attr({"op_pattern": 4, "tir.noalias": True})
+        # with T.sblock("root"):
+        pad_temp = T.sblock_alloc_buffer((T.int64(1), T.int64(14), T.int64(14), T.int64(640)))
+        for i0, i1, i2, i3 in T.grid(T.int64(1), T.int64(14), T.int64(14), T.int64(640)):
+            with T.sblock("pad_temp"):
+                v_i0, v_i1, v_i2, v_i3 = T.axis.remap("SSSS", [i0, i1, i2, i3])
+                T.reads(lv55[v_i0, v_i1, v_i2, v_i3])
+                T.writes(pad_temp[v_i0, v_i1, v_i2, v_i3])
+                pad_temp[v_i0, v_i1, v_i2, v_i3] = lv55[v_i0, v_i1, v_i2, v_i3]
+        for nn, yy, xx, ff, ry, rx, rc in T.grid(T.int64(1), T.int64(14), T.int64(14), T.int64(160), T.int64(1), T.int64(1), T.int64(640)):
+            with T.sblock("conv2d_nhwc"):
+                v_nn, v_yy, v_xx, v_ff, v_ry, v_rx, v_rc = T.axis.remap("SSSSRRR", [nn, yy, xx, ff, ry, rx, rc])
+                T.reads(pad_temp[v_nn, v_yy + v_ry, v_xx + v_rx, v_rc], B[v_ff, v_ry, v_rx, v_rc])
+                T.writes(conv2d_nhwc[v_nn, v_yy, v_xx, v_ff])
+                with T.init():
+                    conv2d_nhwc[v_nn, v_yy, v_xx, v_ff] = T.float32(0.0)
+                conv2d_nhwc[v_nn, v_yy, v_xx, v_ff] = conv2d_nhwc[v_nn, v_yy, v_xx, v_ff] + pad_temp[v_nn, v_yy + v_ry, v_xx + v_rx, v_rc] * B[v_ff, v_ry, v_rx, v_rc]
+2026-05-24 21:36:17 [INFO] [multi_level_tiling_with_intrin.cc:57] The workload cannot be tensorized.
+2026-05-24 21:36:17 [INFO] [multi_level_tiling_with_intrin.cc:57] The workload cannot be tensorized.
+2026-05-24 21:36:17 [INFO] [task_scheduler.cc:176] Total 3 design space(s) generated
+2026-05-24 21:36:17 [INFO] [task_scheduler.cc:182] Design space #0:
+# from tvm.script import ir as I
+# from tvm.script import tir as T
+
+@I.ir_module
+class Module:
+    @T.prim_func
+    def main(lv55: T.Buffer((T.int64(1), T.int64(14), T.int64(14), T.int64(640)), "float32"), B: T.Buffer((T.int64(160), T.int64(1), T.int64(1), T.int64(640)), "float32"), conv2d_nhwc: T.Buffer((T.int64(1), T.int64(14), T.int64(14), T.int64(160)), "float32")):
+        T.func_attr({"op_pattern": 4, "tir.noalias": True})
+        with T.sblock("root"):
+            T.reads()
+            T.writes()
+            T.sblock_attr({"meta_schedule.parallel": 32, "meta_schedule.unroll_explicit": 8, "meta_schedule.vectorize": 32})
+            conv2d_nhwc_global = T.sblock_alloc_buffer((T.int64(1), T.int64(14), T.int64(14), T.int64(160)))
+            for nn_0, yy_0, xx_0, ff_0, nn_1, yy_1, xx_1, ff_1 in T.grid(T.int64(1), T.int64(1), T.int64(2), T.int64(32), T.int64(1), T.int64(7), T.int64(1), T.int64(1)):
+                for ry_0, rx_0, rc_0, nn_2, yy_2, xx_2, ff_2, ry_1, rx_1, rc_1, nn_3, yy_3, xx_3, ff_3 in T.grid(T.int64(1), T.int64(1), T.int64(160), T.int64(1), T.int64(2), T.int64(1), T.int64(1), T.int64(1), T.int64(1), T.int64(4), T.int64(1), T.int64(1), T.int64(7), T.int64(5)):
+                    with T.sblock("conv2d_nhwc"):
+                        v_nn = T.axis.spatial(T.int64(1), nn_0 + nn_1 + nn_2 + nn_3)
+                        v_yy = T.axis.spatial(T.int64(14), yy_0 * T.int64(14) + yy_1 * T.int64(2) + yy_2 + yy_3)
+                        v_xx = T.axis.spatial(T.int64(14), xx_0 * T.int64(7) + xx_1 * T.int64(7) + xx_2 * T.int64(7) + xx_3)
+                        v_ff = T.axis.spatial(T.int64(160), ff_0 * T.int64(5) + ff_1 * T.int64(5) + ff_2 * T.int64(5) + ff_3)
+                        v_ry = T.axis.reduce(T.int64(1), ry_0 + ry_1)
+                        v_rx = T.axis.reduce(T.int64(1), rx_0 + rx_1)
+                        v_rc = T.axis.reduce(T.int64(640), rc_0 * T.int64(4) + rc_1)
+                        T.reads(lv55[v_nn, v_yy + v_ry, v_xx + v_rx, v_rc], B[v_ff, v_ry, v_rx, v_rc])
+                        T.writes(conv2d_nhwc_global[v_nn, v_yy, v_xx, v_ff])
+                        T.sblock_attr({"meta_schedule.tiling_structure": "SSRSRS"})
+                        with T.init():
+                            conv2d_nhwc_global[v_nn, v_yy, v_xx, v_ff] = T.float32(0.0)
+                        conv2d_nhwc_global[v_nn, v_yy, v_xx, v_ff] = conv2d_nhwc_global[v_nn, v_yy, v_xx, v_ff] + lv55[v_nn, v_yy + v_ry, v_xx + v_rx, v_rc] * B[v_ff, v_ry, v_rx, v_rc]
+                for ax0, ax1, ax2, ax3 in T.grid(T.int64(1), T.int64(2), T.int64(7), T.int64(5)):
+                    with T.sblock("conv2d_nhwc_global"):
+                        v0 = T.axis.spatial(T.int64(1), ax0)
+                        v1 = T.axis.spatial(T.int64(14), yy_1 * T.int64(2) + ax1)
+                        v2 = T.axis.spatial(T.int64(14), xx_0 * T.int64(7) + ax2)
+                        v3 = T.axis.spatial(T.int64(160), ff_0 * T.int64(5) + ax3)
+                        T.reads(conv2d_nhwc_global[v0, v1, v2, v3])
+                        T.writes(conv2d_nhwc[v0, v1, v2, v3])
+                        conv2d_nhwc[v0, v1, v2, v3] = conv2d_nhwc_global[v0, v1, v2, v3]
+b0 = sch.get_sblock(name="pad_temp", func_name="main")
+b1 = sch.get_sblock(name="conv2d_nhwc", func_name="main")
+b2 = sch.get_sblock(name="root", func_name="main")
+sch.compute_inline(block=b0)
+sch.annotate(block_or_loop=b1, ann_key="meta_schedule.tiling_structure", ann_val="SSRSRS")
+l3, l4, l5, l6, l7, l8, l9 = sch.get_loops(block=b1)
+v10, v11, v12, v13 = sch.sample_perfect_tile(loop=l3, n=4, max_innermost_factor=32, decision=[1, 1, 1, 1])
+l14, l15, l16, l17 = sch.split(loop=l3, factors=[v10, v11, v12, v13], preserve_unit_iters=True, disable_predication=False)
+v18, v19, v20, v21 = sch.sample_perfect_tile(loop=l4, n=4, max_innermost_factor=32, decision=[1, 7, 2, 1])
+l22, l23, l24, l25 = sch.split(loop=l4, factors=[v18, v19, v20, v21], preserve_unit_iters=True, disable_predication=False)
+v26, v27, v28, v29 = sch.sample_perfect_tile(loop=l5, n=4, max_innermost_factor=32, decision=[2, 1, 1, 7])
+l30, l31, l32, l33 = sch.split(loop=l5, factors=[v26, v27, v28, v29], preserve_unit_iters=True, disable_predication=False)
+v34, v35, v36, v37 = sch.sample_perfect_tile(loop=l6, n=4, max_innermost_factor=32, decision=[32, 1, 1, 5])
+l38, l39, l40, l41 = sch.split(loop=l6, factors=[v34, v35, v36, v37], preserve_unit_iters=True, disable_predication=False)
+v42, v43 = sch.sample_perfect_tile(loop=l7, n=2, max_innermost_factor=32, decision=[1, 1])
+l44, l45 = sch.split(loop=l7, factors=[v42, v43], preserve_unit_iters=True, disable_predication=False)
+v46, v47 = sch.sample_perfect_tile(loop=l8, n=2, max_innermost_factor=32, decision=[1, 1])
+l48, l49 = sch.split(loop=l8, factors=[v46, v47], preserve_unit_iters=True, disable_predication=False)
+v50, v51 = sch.sample_perfect_tile(loop=l9, n=2, max_innermost_factor=32, decision=[160, 4])
+l52, l53 = sch.split(loop=l9, factors=[v50, v51], preserve_unit_iters=True, disable_predication=False)
+sch.reorder(l14, l22, l30, l38, l15, l23, l31, l39, l44, l48, l52, l16, l24, l32, l40, l45, l49, l53, l17, l25, l33, l41)
+b54 = sch.cache_write(block=b1, write_buffer_index=0, storage_scope="global")
+sch.reverse_compute_at(block=b54, loop=l39, preserve_unit_loops=True, index=-1)
+sch.annotate(block_or_loop=b2, ann_key="meta_schedule.parallel", ann_val=32)
+sch.annotate(block_or_loop=b2, ann_key="meta_schedule.vectorize", ann_val=32)
+v55 = sch.sample_categorical(candidates=[0, 8, 32, 256], probs=[0.25, 0.25, 0.25, 0.25], decision=1)
+sch.annotate(block_or_loop=b2, ann_key="meta_schedule.unroll_explicit", ann_val=v55)
+2026-05-24 21:36:17 [INFO] [task_scheduler.cc:182] Design space #1:
+# from tvm.script import ir as I
+# from tvm.script import tir as T
+
+@I.ir_module
+class Module:
+    @T.prim_func
+    def main(lv55: T.Buffer((T.int64(1), T.int64(14), T.int64(14), T.int64(640)), "float32"), B: T.Buffer((T.int64(160), T.int64(1), T.int64(1), T.int64(640)), "float32"), conv2d_nhwc: T.Buffer((T.int64(1), T.int64(14), T.int64(14), T.int64(160)), "float32")):
+        T.func_attr({"op_pattern": 4, "tir.noalias": True})
+        with T.sblock("root"):
+            T.reads()
+            T.writes()
+            T.sblock_attr({"meta_schedule.parallel": 32, "meta_schedule.unroll_explicit": 0, "meta_schedule.vectorize": 32})
+            conv2d_nhwc_global = T.sblock_alloc_buffer((T.int64(1), T.int64(14), T.int64(14), T.int64(160)))
+            for nn_0, yy_0, xx_0, ff_0 in T.grid(T.int64(1), T.int64(1), T.int64(2), T.int64(32)):
+                for nn_1, yy_1, xx_1, ff_1, ry_0, rx_0, rc_0, nn_2, yy_2, xx_2, ff_2, ry_1, rx_1, rc_1, nn_3, yy_3, xx_3, ff_3 in T.grid(T.int64(1), T.int64(7), T.int64(1), T.int64(1), T.int64(1), T.int64(1), T.int64(160), T.int64(1), T.int64(2), T.int64(1), T.int64(1), T.int64(1), T.int64(1), T.int64(4), T.int64(1), T.int64(1), T.int64(7), T.int64(5)):
+                    with T.sblock("conv2d_nhwc"):
+                        v_nn = T.axis.spatial(T.int64(1), nn_0 + nn_1 + nn_2 + nn_3)
+                        v_yy = T.axis.spatial(T.int64(14), yy_0 * T.int64(14) + yy_1 * T.int64(2) + yy_2 + yy_3)
+                        v_xx = T.axis.spatial(T.int64(14), xx_0 * T.int64(7) + xx_1 * T.int64(7) + xx_2 * T.int64(7) + xx_3)
+                        v_ff = T.axis.spatial(T.int64(160), ff_0 * T.int64(5) + ff_1 * T.int64(5) + ff_2 * T.int64(5) + ff_3)
+                        v_ry = T.axis.reduce(T.int64(1), ry_0 + ry_1)
+                        v_rx = T.axis.reduce(T.int64(1), rx_0 + rx_1)
+                        v_rc = T.axis.reduce(T.int64(640), rc_0 * T.int64(4) + rc_1)
+                        T.reads(lv55[v_nn, v_yy + v_ry, v_xx + v_rx, v_rc], B[v_ff, v_ry, v_rx, v_rc])
+                        T.writes(conv2d_nhwc_global[v_nn, v_yy, v_xx, v_ff])
+                        T.sblock_attr({"meta_schedule.tiling_structure": "SSRSRS"})
+                        with T.init():
+                            conv2d_nhwc_global[v_nn, v_yy, v_xx, v_ff] = T.float32(0.0)
+                        conv2d_nhwc_global[v_nn, v_yy, v_xx, v_ff] = conv2d_nhwc_global[v_nn, v_yy, v_xx, v_ff] + lv55[v_nn, v_yy + v_ry, v_xx + v_rx, v_rc] * B[v_ff, v_ry, v_rx, v_rc]
+                for ax0, ax1, ax2, ax3 in T.grid(T.int64(1), T.int64(14), T.int64(7), T.int64(5)):
+                    with T.sblock("conv2d_nhwc_global"):
+                        v0, v1 = T.axis.remap("SS", [ax0, ax1])
+                        v2 = T.axis.spatial(T.int64(14), xx_0 * T.int64(7) + ax2)
+                        v3 = T.axis.spatial(T.int64(160), ff_0 * T.int64(5) + ax3)
+                        T.reads(conv2d_nhwc_global[v0, v1, v2, v3])
+                        T.writes(conv2d_nhwc[v0, v1, v2, v3])
+                        conv2d_nhwc[v0, v1, v2, v3] = conv2d_nhwc_global[v0, v1, v2, v3]
+b0 = sch.get_sblock(name="pad_temp", func_name="main")
+b1 = sch.get_sblock(name="conv2d_nhwc", func_name="main")
+b2 = sch.get_sblock(name="root", func_name="main")
+sch.compute_inline(block=b0)
+sch.annotate(block_or_loop=b1, ann_key="meta_schedule.tiling_structure", ann_val="SSRSRS")
+l3, l4, l5, l6, l7, l8, l9 = sch.get_loops(block=b1)
+v10, v11, v12, v13 = sch.sample_perfect_tile(loop=l3, n=4, max_innermost_factor=32, decision=[1, 1, 1, 1])
+l14, l15, l16, l17 = sch.split(loop=l3, factors=[v10, v11, v12, v13], preserve_unit_iters=True, disable_predication=False)
+v18, v19, v20, v21 = sch.sample_perfect_tile(loop=l4, n=4, max_innermost_factor=32, decision=[1, 7, 2, 1])
+l22, l23, l24, l25 = sch.split(loop=l4, factors=[v18, v19, v20, v21], preserve_unit_iters=True, disable_predication=False)
+v26, v27, v28, v29 = sch.sample_perfect_tile(loop=l5, n=4, max_innermost_factor=32, decision=[2, 1, 1, 7])
+l30, l31, l32, l33 = sch.split(loop=l5, factors=[v26, v27, v28, v29], preserve_unit_iters=True, disable_predication=False)
+v34, v35, v36, v37 = sch.sample_perfect_tile(loop=l6, n=4, max_innermost_factor=32, decision=[32, 1, 1, 5])
+l38, l39, l40, l41 = sch.split(loop=l6, factors=[v34, v35, v36, v37], preserve_unit_iters=True, disable_predication=False)
+v42, v43 = sch.sample_perfect_tile(loop=l7, n=2, max_innermost_factor=32, decision=[1, 1])
+l44, l45 = sch.split(loop=l7, factors=[v42, v43], preserve_unit_iters=True, disable_predication=False)
+v46, v47 = sch.sample_perfect_tile(loop=l8, n=2, max_innermost_factor=32, decision=[1, 1])
+l48, l49 = sch.split(loop=l8, factors=[v46, v47], preserve_unit_iters=True, disable_predication=False)
+v50, v51 = sch.sample_perfect_tile(loop=l9, n=2, max_innermost_factor=32, decision=[160, 4])
+l52, l53 = sch.split(loop=l9, factors=[v50, v51], preserve_unit_iters=True, disable_predication=False)
+sch.reorder(l14, l22, l30, l38, l15, l23, l31, l39, l44, l48, l52, l16, l24, l32, l40, l45, l49, l53, l17, l25, l33, l41)
+b54 = sch.cache_write(block=b1, write_buffer_index=0, storage_scope="global")
+sch.reverse_compute_at(block=b54, loop=l38, preserve_unit_loops=True, index=-1)
+sch.annotate(block_or_loop=b2, ann_key="meta_schedule.parallel", ann_val=32)
+sch.annotate(block_or_loop=b2, ann_key="meta_schedule.vectorize", ann_val=32)
+v55 = sch.sample_categorical(candidates=[0, 8, 32, 256], probs=[0.25, 0.25, 0.25, 0.25], decision=0)
+sch.annotate(block_or_loop=b2, ann_key="meta_schedule.unroll_explicit", ann_val=v55)
+2026-05-24 21:36:17 [INFO] [task_scheduler.cc:182] Design space #2:
+# from tvm.script import ir as I
+# from tvm.script import tir as T
+
+@I.ir_module
+class Module:
+    @T.prim_func
+    def main(lv55: T.Buffer((T.int64(1), T.int64(14), T.int64(14), T.int64(640)), "float32"), B: T.Buffer((T.int64(160), T.int64(1), T.int64(1), T.int64(640)), "float32"), conv2d_nhwc: T.Buffer((T.int64(1), T.int64(14), T.int64(14), T.int64(160)), "float32")):
+        T.func_attr({"op_pattern": 4, "tir.noalias": True})
+        with T.sblock("root"):
+            T.reads()
+            T.writes()
+            T.sblock_attr({"meta_schedule.parallel": 32, "meta_schedule.unroll_explicit": 8, "meta_schedule.vectorize": 32})
+            for nn_0, yy_0, xx_0, ff_0, nn_1, yy_1, xx_1, ff_1, ry_0, rx_0, rc_0, nn_2, yy_2, xx_2, ff_2, ry_1, rx_1, rc_1, nn_3, yy_3, xx_3, ff_3 in T.grid(T.int64(1), T.int64(1), T.int64(2), T.int64(32), T.int64(1), T.int64(7), T.int64(1), T.int64(1), T.int64(1), T.int64(1), T.int64(160), T.int64(1), T.int64(2), T.int64(1), T.int64(1), T.int64(1), T.int64(1), T.int64(4), T.int64(1), T.int64(1), T.int64(7), T.int64(5)):
+                with T.sblock("conv2d_nhwc"):
+                    v_nn = T.axis.spatial(T.int64(1), nn_0 + nn_1 + nn_2 + nn_3)
+                    v_yy = T.axis.spatial(T.int64(14), yy_0 * T.int64(14) + yy_1 * T.int64(2) + yy_2 + yy_3)
+                    v_xx = T.axis.spatial(T.int64(14), xx_0 * T.int64(7) + xx_1 * T.int64(7) + xx_2 * T.int64(7) + xx_3)
+                    v_ff = T.axis.spatial(T.int64(160), ff_0 * T.int64(5) + ff_1 * T.int64(5) + ff_2 * T.int64(5) + ff_3)
+                    v_ry = T.axis.reduce(T.int64(1), ry_0 + ry_1)
+                    v_rx = T.axis.reduce(T.int64(1), rx_0 + rx_1)
+                    v_rc = T.axis.reduce(T.int64(640), rc_0 * T.int64(4) + rc_1)
+                    T.reads(lv55[v_nn, v_yy + v_ry, v_xx + v_rx, v_rc], B[v_ff, v_ry, v_rx, v_rc])
+                    T.writes(conv2d_nhwc[v_nn, v_yy, v_xx, v_ff])
+                    T.sblock_attr({"meta_schedule.tiling_structure": "SSRSRS"})
+                    with T.init():
+                        conv2d_nhwc[v_nn, v_yy, v_xx, v_ff] = T.float32(0.0)
+                    conv2d_nhwc[v_nn, v_yy, v_xx, v_ff] = conv2d_nhwc[v_nn, v_yy, v_xx, v_ff] + lv55[v_nn, v_yy + v_ry, v_xx + v_rx, v_rc] * B[v_ff, v_ry, v_rx, v_rc]
+b0 = sch.get_sblock(name="pad_temp", func_name="main")
+b1 = sch.get_sblock(name="conv2d_nhwc", func_name="main")
+b2 = sch.get_sblock(name="root", func_name="main")
+sch.compute_inline(block=b0)
+sch.annotate(block_or_loop=b1, ann_key="meta_schedule.tiling_structure", ann_val="SSRSRS")
+l3, l4, l5, l6, l7, l8, l9 = sch.get_loops(block=b1)
+v10, v11, v12, v13 = sch.sample_perfect_tile(loop=l3, n=4, max_innermost_factor=32, decision=[1, 1, 1, 1])
+l14, l15, l16, l17 = sch.split(loop=l3, factors=[v10, v11, v12, v13], preserve_unit_iters=True, disable_predication=False)
+v18, v19, v20, v21 = sch.sample_perfect_tile(loop=l4, n=4, max_innermost_factor=32, decision=[1, 7, 2, 1])
+l22, l23, l24, l25 = sch.split(loop=l4, factors=[v18, v19, v20, v21], preserve_unit_iters=True, disable_predication=False)
+v26, v27, v28, v29 = sch.sample_perfect_tile(loop=l5, n=4, max_innermost_factor=32, decision=[2, 1, 1, 7])
+l30, l31, l32, l33 = sch.split(loop=l5, factors=[v26, v27, v28, v29], preserve_unit_iters=True, disable_predication=False)
+v34, v35, v36, v37 = sch.sample_perfect_tile(loop=l6, n=4, max_innermost_factor=32, decision=[32, 1, 1, 5])
+l38, l39, l40, l41 = sch.split(loop=l6, factors=[v34, v35, v36, v37], preserve_unit_iters=True, disable_predication=False)
+v42, v43 = sch.sample_perfect_tile(loop=l7, n=2, max_innermost_factor=32, decision=[1, 1])
+l44, l45 = sch.split(loop=l7, factors=[v42, v43], preserve_unit_iters=True, disable_predication=False)
+v46, v47 = sch.sample_perfect_tile(loop=l8, n=2, max_innermost_factor=32, decision=[1, 1])
+l48, l49 = sch.split(loop=l8, factors=[v46, v47], preserve_unit_iters=True, disable_predication=False)
+v50, v51 = sch.sample_perfect_tile(loop=l9, n=2, max_innermost_factor=32, decision=[160, 4])
+l52, l53 = sch.split(loop=l9, factors=[v50, v51], preserve_unit_iters=True, disable_predication=False)
+sch.reorder(l14, l22, l30, l38, l15, l23, l31, l39, l44, l48, l52, l16, l24, l32, l40, l45, l49, l53, l17, l25, l33, l41)
+sch.annotate(block_or_loop=b2, ann_key="meta_schedule.parallel", ann_val=32)
+sch.annotate(block_or_loop=b2, ann_key="meta_schedule.vectorize", ann_val=32)
+v54 = sch.sample_categorical(candidates=[0, 8, 32, 256], probs=[0.25, 0.25, 0.25, 0.25], decision=1)
+sch.annotate(block_or_loop=b2, ann_key="meta_schedule.unroll_explicit", ann_val=v54)
+2026-05-24 23:13:33 [INFO] [evolutionary_search.cc:721] Generating candidates......
+2026-05-24 23:13:33 [INFO] [evolutionary_search.cc:723] Picked top 0 candidate(s) from database
+2026-05-24 23:13:38 [INFO] [evolutionary_search.cc:539] Sample-Init-Population summary:
+Postproc #0 [s_tir.meta_schedule.DisallowDynamicLoop(0xaaab18dfcf08)]: 0 failure(s)
+Postproc #1 [s_tir.meta_schedule.RewriteParallelVectorizeUnroll(0xaaab1557cb78)]: 0 failure(s)
+Postproc #2 [s_tir.meta_schedule.RewriteReductionBlock(0xaaab1557cba8)]: 0 failure(s)
+Postproc #3 [s_tir.meta_schedule.RewriteTensorize(0xaaab1557ce18)]: 0 failure(s)
+Postproc #4 [s_tir.meta_schedule.RewriteLayout(0xaaab197abb18)]: 0 failure(s)
+2026-05-24 23:13:38 [INFO] [evolutionary_search.cc:731] Sampled 512 candidate(s)
+2026-05-24 23:13:41 [INFO] [evolutionary_search.cc:628] Evolve iter #0 done. Summary:
+Postproc #0 [s_tir.meta_schedule.DisallowDynamicLoop(0xaaab18dfcf08)]: 0 failure(s)
+Postproc #1 [s_tir.meta_schedule.RewriteParallelVectorizeUnroll(0xaaab1557cb78)]: 0 failure(s)
+Postproc #2 [s_tir.meta_schedule.RewriteReductionBlock(0xaaab1557cba8)]: 0 failure(s)
+Postproc #3 [s_tir.meta_schedule.RewriteTensorize(0xaaab1557ce18)]: 0 failure(s)
+Postproc #4 [s_tir.meta_schedule.RewriteLayout(0xaaab197abb18)]: 0 failure(s)
+2026-05-24 23:13:45 [INFO] [evolutionary_search.cc:628] Evolve iter #1 done. Summary:
+Postproc #0 [s_tir.meta_schedule.DisallowDynamicLoop(0xaaab18dfcf08)]: 0 failure(s)
+Postproc #1 [s_tir.meta_schedule.RewriteParallelVectorizeUnroll(0xaaab1557cb78)]: 0 failure(s)
+Postproc #2 [s_tir.meta_schedule.RewriteReductionBlock(0xaaab1557cba8)]: 0 failure(s)
+Postproc #3 [s_tir.meta_schedule.RewriteTensorize(0xaaab1557ce18)]: 0 failure(s)
+Postproc #4 [s_tir.meta_schedule.RewriteLayout(0xaaab197abb18)]: 0 failure(s)
+2026-05-24 23:13:49 [INFO] [evolutionary_search.cc:628] Evolve iter #2 done. Summary:
+Postproc #0 [s_tir.meta_schedule.DisallowDynamicLoop(0xaaab18dfcf08)]: 0 failure(s)
+Postproc #1 [s_tir.meta_schedule.RewriteParallelVectorizeUnroll(0xaaab1557cb78)]: 0 failure(s)
+Postproc #2 [s_tir.meta_schedule.RewriteReductionBlock(0xaaab1557cba8)]: 0 failure(s)
+Postproc #3 [s_tir.meta_schedule.RewriteTensorize(0xaaab1557ce18)]: 0 failure(s)
+Postproc #4 [s_tir.meta_schedule.RewriteLayout(0xaaab197abb18)]: 0 failure(s)
+2026-05-24 23:13:53 [INFO] [evolutionary_search.cc:628] Evolve iter #3 done. Summary:
+Postproc #0 [s_tir.meta_schedule.DisallowDynamicLoop(0xaaab18dfcf08)]: 0 failure(s)
+Postproc #1 [s_tir.meta_schedule.RewriteParallelVectorizeUnroll(0xaaab1557cb78)]: 0 failure(s)
+Postproc #2 [s_tir.meta_schedule.RewriteReductionBlock(0xaaab1557cba8)]: 0 failure(s)
+Postproc #3 [s_tir.meta_schedule.RewriteTensorize(0xaaab1557ce18)]: 0 failure(s)
+Postproc #4 [s_tir.meta_schedule.RewriteLayout(0xaaab197abb18)]: 0 failure(s)
+2026-05-24 23:13:54 [INFO] [evolutionary_search.cc:656] Scores of the best 64 candidates:
+[1 : 16]:	0.9999  0.9989  0.9980  0.9970  0.9969  0.9967  0.9964  0.9961  0.9960  0.9958  0.9954  0.9954  0.9947  0.9937  0.9921  0.9918
+[17 : 32]:	0.9917  0.9913  0.9903  0.9892  0.9889  0.9877  0.9870  0.9869  0.9868  0.9862  0.9860  0.9853  0.9850  0.9846  0.9840  0.9839
+[33 : 48]:	0.9837  0.9837  0.9834  0.9831  0.9829  0.9829  0.9828  0.9826  0.9824  0.9822  0.9817  0.9817  0.9812  0.9810  0.9807  0.9804
+[49 : 64]:	0.9803  0.9802  0.9802  0.9799  0.9797  0.9787  0.9785  0.9773  0.9767  0.9759  0.9751  0.9740  0.9736  0.9735  0.9728  0.9716
+2026-05-24 23:13:54 [INFO] [evolutionary_search.cc:735] Got 64 candidate(s) with evolutionary search
+2026-05-24 23:13:54 [INFO] [evolutionary_search.cc:738] Sending 64 candidates(s) for measurement
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #1: GFLOPs: 4.5607. Time: 8801.5293 us. Best GFLOPs: 4.5607
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #2: GFLOPs: 8.2245. Time: 4880.6133 us. Best GFLOPs: 8.2245
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #3: GFLOPs: 3.7270. Time: 10770.3968 us. Best GFLOPs: 8.2245
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #4: GFLOPs: 2.6962. Time: 14888.1633 us. Best GFLOPs: 8.2245
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #5: GFLOPs: 3.3604. Time: 11945.1770 us. Best GFLOPs: 8.2245
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #6: GFLOPs: 7.9728. Time: 5034.7129 us. Best GFLOPs: 8.2245
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #7: GFLOPs: 3.2388. Time: 12393.7497 us. Best GFLOPs: 8.2245
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #8: GFLOPs: 11.1939. Time: 3585.9666 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #9: GFLOPs: 6.7054. Time: 5986.3398 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #10: GFLOPs: 3.9214. Time: 10236.2884 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #11: GFLOPs: 11.0196. Time: 3642.6621 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #12: GFLOPs: 11.1447. Time: 3601.7939 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #13: GFLOPs: 4.6941. Time: 8551.3933 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #14: GFLOPs: 4.7894. Time: 8381.2618 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #15: GFLOPs: 6.9561. Time: 5770.5973 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #16: GFLOPs: 6.0507. Time: 6634.0457 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #17: GFLOPs: 1.3641. Time: 29427.3547 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #18: GFLOPs: 8.2322. Time: 4876.0501 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #19: GFLOPs: 9.4229. Time: 4259.9057 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #20: GFLOPs: 8.7180. Time: 4604.3431 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #21: GFLOPs: 7.5008. Time: 5351.5168 us. Best GFLOPs: 11.1939
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #22: GFLOPs: 12.9208. Time: 3106.6779 us. Best GFLOPs: 12.9208
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #23: GFLOPs: 1.8494. Time: 21705.0712 us. Best GFLOPs: 12.9208
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #24: GFLOPs: 1.5074. Time: 26628.4845 us. Best GFLOPs: 12.9208
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #25: GFLOPs: 4.1808. Time: 9601.1288 us. Best GFLOPs: 12.9208
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #26: GFLOPs: 5.4415. Time: 7376.7919 us. Best GFLOPs: 12.9208
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #27: GFLOPs: 6.0891. Time: 6592.2668 us. Best GFLOPs: 12.9208
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #28: GFLOPs: 8.1089. Time: 4950.1868 us. Best GFLOPs: 12.9208
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #29: GFLOPs: 6.5146. Time: 6161.7010 us. Best GFLOPs: 12.9208
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #30: GFLOPs: 6.7315. Time: 5963.1205 us. Best GFLOPs: 12.9208
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #31: GFLOPs: 6.2197. Time: 6453.8172 us. Best GFLOPs: 12.9208
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #32: GFLOPs: 5.5082. Time: 7287.4425 us. Best GFLOPs: 12.9208
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #33: GFLOPs: 14.7808. Time: 2715.7379 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #34: GFLOPs: 7.7562. Time: 5175.3256 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #35: GFLOPs: 9.0066. Time: 4456.8300 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #36: GFLOPs: 4.6303. Time: 8669.1994 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #37: GFLOPs: 4.4437. Time: 9033.1519 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #38: GFLOPs: 5.6083. Time: 7157.3920 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #39: GFLOPs: 6.1842. Time: 6490.9124 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #40: GFLOPs: 5.4262. Time: 7397.5775 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #41: GFLOPs: 6.9735. Time: 5756.1639 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #42: GFLOPs: 1.1656. Time: 34438.8833 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #43: GFLOPs: 6.7645. Time: 5934.0695 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #44: GFLOPs: 1.9137. Time: 20975.7916 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #45: GFLOPs: 5.7512. Time: 6979.5330 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #46: GFLOPs: 3.2802. Time: 12237.3091 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #47: GFLOPs: 1.5174. Time: 26453.5248 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #48: GFLOPs: 13.4166. Time: 2991.8739 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #49: GFLOPs: 1.3469. Time: 29801.4937 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #50: GFLOPs: 9.3774. Time: 4280.5715 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #51: GFLOPs: 3.3600. Time: 11946.5159 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #52: GFLOPs: 0.7188. Time: 55842.1043 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #53: GFLOPs: 2.4652. Time: 16283.2551 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #54: GFLOPs: 7.0176. Time: 5719.9878 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #55: GFLOPs: 1.4917. Time: 26909.0352 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #56: GFLOPs: 9.3412. Time: 4297.1988 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #57: GFLOPs: 9.8538. Time: 4073.6354 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #58: GFLOPs: 6.7915. Time: 5910.4125 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #59: GFLOPs: 11.8347. Time: 3391.7967 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #60: GFLOPs: 4.8698. Time: 8242.7783 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #61: GFLOPs: 3.8642. Time: 10387.7363 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #62: GFLOPs: 4.5932. Time: 8739.1184 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #63: GFLOPs: 10.1974. Time: 3936.3832 us. Best GFLOPs: 14.7808
+2026-05-24 23:56:00 [INFO] [task_scheduler.cc:141] [Task #45: conv2d17] Trial #64: GFLOPs: 6.1441. Time: 6533.2402 us. Best GFLOPs: 14.7808

@@ -1,0 +1,105 @@
+2026-05-24 21:36:26 [INFO] [task_scheduler.cc:172] Initializing Task #69: "fused_transpose15_quantize7_dequantize7_add8_relu5_quantize7_dequantize7_transpose16"
+2026-05-24 21:36:26 [INFO] [task_scheduler.cc:45] 
+# from tvm.script import ir as I
+# from tvm.script import tir as T
+
+@I.ir_module
+class Module:
+    @T.prim_func
+    def main(lv70: T.Buffer((T.int64(1), T.int64(28), T.int64(28), T.int64(480)), "float32"), param_0: T.Buffer((T.int64(1), T.int64(480), T.int64(1), T.int64(1)), "float32"), T_transpose_intermediate_1: T.Buffer((T.int64(1), T.int64(28), T.int64(28), T.int64(480)), "float32")):
+        T.func_attr({"tir.noalias": True})
+        # with T.sblock("root"):
+        T_transpose_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(480), T.int64(28), T.int64(28)))
+        quantized_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(480), T.int64(28), T.int64(28)), "int8")
+        dequantized_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(480), T.int64(28), T.int64(28)))
+        T_add_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(480), T.int64(28), T.int64(28)))
+        compute_intermediate = T.sblock_alloc_buffer((T.int64(1), T.int64(480), T.int64(28), T.int64(28)))
+        quantized_intermediate_1 = T.sblock_alloc_buffer((T.int64(1), T.int64(480), T.int64(28), T.int64(28)), "int8")
+        dequantized_intermediate_1 = T.sblock_alloc_buffer((T.int64(1), T.int64(480), T.int64(28), T.int64(28)))
+        for ax0, ax1, ax2, ax3 in T.grid(T.int64(1), T.int64(480), T.int64(28), T.int64(28)):
+            with T.sblock("T_transpose"):
+                v_ax0, v_ax1, v_ax2, v_ax3 = T.axis.remap("SSSS", [ax0, ax1, ax2, ax3])
+                T.reads(lv70[v_ax0, v_ax2, v_ax3, v_ax1])
+                T.writes(T_transpose_intermediate[v_ax0, v_ax1, v_ax2, v_ax3])
+                T_transpose_intermediate[v_ax0, v_ax1, v_ax2, v_ax3] = lv70[v_ax0, v_ax2, v_ax3, v_ax1]
+        for i0, i1, i2, i3 in T.grid(T.int64(1), T.int64(480), T.int64(28), T.int64(28)):
+            with T.sblock("quantized"):
+                v_i0, v_i1, v_i2, v_i3 = T.axis.remap("SSSS", [i0, i1, i2, i3])
+                T.reads(T_transpose_intermediate[v_i0, v_i1, v_i2, v_i3])
+                T.writes(quantized_intermediate[v_i0, v_i1, v_i2, v_i3])
+                quantized_intermediate[v_i0, v_i1, v_i2, v_i3] = T.Cast("int8", T.max(T.min(T.round(T_transpose_intermediate[v_i0, v_i1, v_i2, v_i3] / T.float32(0.0099999997764825821)), T.float32(127.0)), T.float32(-128.0)))
+        for i0, i1, i2, i3 in T.grid(T.int64(1), T.int64(480), T.int64(28), T.int64(28)):
+            with T.sblock("dequantized"):
+                v_i0, v_i1, v_i2, v_i3 = T.axis.remap("SSSS", [i0, i1, i2, i3])
+                T.reads(quantized_intermediate[v_i0, v_i1, v_i2, v_i3])
+                T.writes(dequantized_intermediate[v_i0, v_i1, v_i2, v_i3])
+                dequantized_intermediate[v_i0, v_i1, v_i2, v_i3] = T.Cast("float32", T.Cast("int32", quantized_intermediate[v_i0, v_i1, v_i2, v_i3])) * T.float32(0.0099999997764825821)
+        for ax0, ax1, ax2, ax3 in T.grid(T.int64(1), T.int64(480), T.int64(28), T.int64(28)):
+            with T.sblock("T_add"):
+                v_ax0, v_ax1, v_ax2, v_ax3 = T.axis.remap("SSSS", [ax0, ax1, ax2, ax3])
+                T.reads(dequantized_intermediate[v_ax0, v_ax1, v_ax2, v_ax3], param_0[v_ax0, v_ax1, T.int64(0), T.int64(0)])
+                T.writes(T_add_intermediate[v_ax0, v_ax1, v_ax2, v_ax3])
+                T_add_intermediate[v_ax0, v_ax1, v_ax2, v_ax3] = dequantized_intermediate[v_ax0, v_ax1, v_ax2, v_ax3] + param_0[v_ax0, v_ax1, T.int64(0), T.int64(0)]
+        for i0, i1, i2, i3 in T.grid(T.int64(1), T.int64(480), T.int64(28), T.int64(28)):
+            with T.sblock("compute"):
+                v_i0, v_i1, v_i2, v_i3 = T.axis.remap("SSSS", [i0, i1, i2, i3])
+                T.reads(T_add_intermediate[v_i0, v_i1, v_i2, v_i3])
+                T.writes(compute_intermediate[v_i0, v_i1, v_i2, v_i3])
+                compute_intermediate[v_i0, v_i1, v_i2, v_i3] = T.max(T_add_intermediate[v_i0, v_i1, v_i2, v_i3], T.float32(0.0))
+        for i0, i1, i2, i3 in T.grid(T.int64(1), T.int64(480), T.int64(28), T.int64(28)):
+            with T.sblock("quantized1"):
+                v_i0, v_i1, v_i2, v_i3 = T.axis.remap("SSSS", [i0, i1, i2, i3])
+                T.reads(compute_intermediate[v_i0, v_i1, v_i2, v_i3])
+                T.writes(quantized_intermediate_1[v_i0, v_i1, v_i2, v_i3])
+                quantized_intermediate_1[v_i0, v_i1, v_i2, v_i3] = T.Cast("int8", T.max(T.min(T.round(compute_intermediate[v_i0, v_i1, v_i2, v_i3] / T.float32(0.0099999997764825821)), T.float32(127.0)), T.float32(-128.0)))
+        for i0, i1, i2, i3 in T.grid(T.int64(1), T.int64(480), T.int64(28), T.int64(28)):
+            with T.sblock("dequantized1"):
+                v_i0, v_i1, v_i2, v_i3 = T.axis.remap("SSSS", [i0, i1, i2, i3])
+                T.reads(quantized_intermediate_1[v_i0, v_i1, v_i2, v_i3])
+                T.writes(dequantized_intermediate_1[v_i0, v_i1, v_i2, v_i3])
+                dequantized_intermediate_1[v_i0, v_i1, v_i2, v_i3] = T.Cast("float32", T.Cast("int32", quantized_intermediate_1[v_i0, v_i1, v_i2, v_i3])) * T.float32(0.0099999997764825821)
+        for ax0, ax1, ax2, ax3 in T.grid(T.int64(1), T.int64(28), T.int64(28), T.int64(480)):
+            with T.sblock("T_transpose1"):
+                v_ax0, v_ax1, v_ax2, v_ax3 = T.axis.remap("SSSS", [ax0, ax1, ax2, ax3])
+                T.reads(dequantized_intermediate_1[v_ax0, v_ax3, v_ax1, v_ax2])
+                T.writes(T_transpose_intermediate_1[v_ax0, v_ax1, v_ax2, v_ax3])
+                T_transpose_intermediate_1[v_ax0, v_ax1, v_ax2, v_ax3] = dequantized_intermediate_1[v_ax0, v_ax3, v_ax1, v_ax2]
+2026-05-24 21:36:26 [INFO] [multi_level_tiling_with_intrin.cc:57] The workload cannot be tensorized.
+2026-05-24 21:36:26 [INFO] [multi_level_tiling_with_intrin.cc:57] The workload cannot be tensorized.
+2026-05-24 21:36:26 [INFO] [task_scheduler.cc:176] Total 1 design space(s) generated
+2026-05-24 21:36:26 [INFO] [task_scheduler.cc:182] Design space #0:
+# from tvm.script import ir as I
+# from tvm.script import tir as T
+
+@I.ir_module
+class Module:
+    @T.prim_func
+    def main(lv70: T.Buffer((T.int64(1), T.int64(28), T.int64(28), T.int64(480)), "float32"), param_0: T.Buffer((T.int64(1), T.int64(480), T.int64(1), T.int64(1)), "float32"), T_transpose_intermediate_1: T.Buffer((T.int64(1), T.int64(28), T.int64(28), T.int64(480)), "float32")):
+        T.func_attr({"tir.noalias": True})
+        with T.sblock("root"):
+            T.reads()
+            T.writes()
+            T.sblock_attr({"meta_schedule.parallel": 32, "meta_schedule.vectorize": 32})
+            for ax0, ax1, ax2, ax3 in T.grid(T.int64(1), T.int64(28), T.int64(28), T.int64(480)):
+                with T.sblock("T_transpose1"):
+                    v_ax0, v_ax1, v_ax2, v_ax3 = T.axis.remap("SSSS", [ax0, ax1, ax2, ax3])
+                    T.reads(lv70[v_ax0, v_ax1, v_ax2, v_ax3], param_0[v_ax0, v_ax3, T.int64(0), T.int64(0)])
+                    T.writes(T_transpose_intermediate_1[v_ax0, v_ax1, v_ax2, v_ax3])
+                    T_transpose_intermediate_1[v_ax0, v_ax1, v_ax2, v_ax3] = T.Cast("float32", T.Cast("int32", T.Cast("int8", T.max(T.min(T.round(T.max(T.Cast("float32", T.Cast("int32", T.Cast("int8", T.max(T.min(T.round(lv70[v_ax0, v_ax1, v_ax2, v_ax3] / T.float32(0.0099999997764825821)), T.float32(127.0)), T.float32(-128.0))))) * T.float32(0.0099999997764825821) + param_0[v_ax0, v_ax3, T.int64(0), T.int64(0)], T.float32(0.0)) / T.float32(0.0099999997764825821)), T.float32(127.0)), T.float32(-128.0))))) * T.float32(0.0099999997764825821)
+b0 = sch.get_sblock(name="T_transpose", func_name="main")
+b1 = sch.get_sblock(name="quantized", func_name="main")
+b2 = sch.get_sblock(name="dequantized", func_name="main")
+b3 = sch.get_sblock(name="T_add", func_name="main")
+b4 = sch.get_sblock(name="compute", func_name="main")
+b5 = sch.get_sblock(name="quantized1", func_name="main")
+b6 = sch.get_sblock(name="dequantized1", func_name="main")
+b7 = sch.get_sblock(name="root", func_name="main")
+sch.compute_inline(block=b6)
+sch.compute_inline(block=b5)
+sch.compute_inline(block=b4)
+sch.compute_inline(block=b3)
+sch.compute_inline(block=b2)
+sch.compute_inline(block=b1)
+sch.compute_inline(block=b0)
+sch.annotate(block_or_loop=b7, ann_key="meta_schedule.parallel", ann_val=32)
+sch.annotate(block_or_loop=b7, ann_key="meta_schedule.vectorize", ann_val=32)

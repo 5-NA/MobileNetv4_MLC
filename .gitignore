@@ -1,0 +1,19 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 虚拟环境
+venv/
+env/
+
+# 机器学习大型文件（忽略所有模型权重和数据集）
+dataset/
+data/
+images/
+*.bin
+mobilenetv4_conv_medium.e500_r224_in1k/
+
+# IDE 配置文件
+.vscode/
+.idea/
