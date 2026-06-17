@@ -1,0 +1,13 @@
+[sudo] user 的密码： 
+ Performance counter stats for process id '362745':
+
+     28,615,697.77 msec task-clock                #    3.937 CPUs utilized          
+47,133,618,563,650      cycles                    #    1.647 GHz                    
+38,851,953,707,576      instructions              #    0.82  insn per cycle         
+14,873,997,063,229      cache-references          #  519.785 M/sec                  
+   494,964,298,188      cache-misses              #    3.328 % of all cache refs    
+14,873,997,063,229      L1-dcache-loads           #  519.785 M/sec                  
+   494,964,298,188      L1-dcache-load-misses     #    3.33% of all L1-dcache accesses
+
+    7267.606072302 seconds time elapsed
+

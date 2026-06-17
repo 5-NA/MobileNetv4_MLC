@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '392804':
+
+     27,210,700.86 msec task-clock                #    3.899 CPUs utilized          
+44,780,081,078,330      cycles                    #    1.646 GHz                    
+35,360,309,388,452      instructions              #    0.79  insn per cycle         
+13,239,078,177,571      cache-references          #  486.539 M/sec                  
+   494,940,901,680      cache-misses              #    3.738 % of all cache refs    
+13,239,078,177,571      L1-dcache-loads           #  486.539 M/sec                  
+   494,940,901,680      L1-dcache-load-misses     #    3.74% of all L1-dcache accesses
+
+    6978.554993722 seconds time elapsed
+

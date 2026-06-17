@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '182041':
+
+     15,344,646.41 msec task-clock                #    1.992 CPUs utilized          
+27,506,573,569,699      cycles                    #    1.793 GHz                      (58.34%)
+31,381,421,939,023      instructions              #    1.14  insn per cycle           (58.34%)
+13,778,437,184,596      cache-references          #  897.931 M/sec                    (58.34%)
+   559,129,590,617      cache-misses              #    4.058 % of all cache refs      (58.33%)
+13,779,499,333,211      L1-dcache-loads           #  898.000 M/sec                    (58.34%)
+   559,140,361,415      L1-dcache-load-misses     #    4.06% of all L1-dcache accesses  (58.33%)
+
+    7703.123741393 seconds time elapsed
+

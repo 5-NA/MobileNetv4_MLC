@@ -1,0 +1,41 @@
+============================================================
+🚀 Pytorch和TVM批量 BatchSize 自动化性能测试报告
+============================================================
+
+
+============================================================
+▶️ 开始测试模型: Final_mobilenetv4_conv_medium_compiled128.so (BatchSize=128)
+============================================================
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "snapdragon835", "mattr": ["+neon"], "mtriple": "arm64-linux-android"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "kirin970", "mattr": ["+neon"], "mtriple": "arm64-linux-android"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "bcm2837", "mattr": ["+neon"], "mtriple": "armv7l-linux-gnueabihf"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "bcm2711", "mattr": ["+neon"], "mcpu": "cortex-a72", "mtriple": "armv8l-linux-gnueabihf"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "pynq", "mattr": ["+neon"], "mtriple": "armv7a-linux-eabi"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "beagleai", "mattr": ["+neon", "+vfp4", "+thumb2"], "mcpu": "cortex-a15", "mtriple": "armv7a-linux-gnueabihf"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "stm32mp1", "mattr": ["+neon", "+vfp4", "+thumb2"], "mcpu": "cortex-a7", "mtriple": "armv7a-linux-gnueabihf"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "mcpu": "apple-m1", "mtriple": "arm64-apple-macos"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "mcpu": "apple-m1", "mtriple": "arm64-apple-macos"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "mcpu": "apple-m2", "mtriple": "arm64-apple-macos"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "mcpu": "apple-m2", "mtriple": "arm64-apple-macos"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "mcpu": "apple-m1", "mtriple": "arm64-apple-macos"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "pynq", "mattr": ["+neon"], "mtriple": "armv7a-linux-eabi"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "mcpu": "apple-m1", "mtriple": "arm64-apple-macos"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "bcm2711", "mattr": ["+neon"], "mcpu": "cortex-a72", "mtriple": "armv8l-linux-gnueabihf"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "bcm2837", "mattr": ["+neon"], "mtriple": "armv7l-linux-gnueabihf"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "stm32mp1", "mattr": ["+neon", "+vfp4", "+thumb2"], "mcpu": "cortex-a7", "mtriple": "armv7a-linux-gnueabihf"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "kirin970", "mattr": ["+neon"], "mtriple": "arm64-linux-android"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "snapdragon835", "mattr": ["+neon"], "mtriple": "arm64-linux-android"}. LLVM was not compiled with support for Arm(R)-based targets.
+[12:56:05] /home/user/tvm/src/target/canonicalizer/llvm/arm_aprofile.cc:102: Warning: Cannot parse target features for target: {"kind": "llvm", "keys": ["arm_cpu", "cpu"], "device": "arm_cpu", "model": "beagleai", "mattr": ["+neon", "+vfp4", "+thumb2"], "mcpu": "cortex-a15", "mtriple": "armv7a-linux-gnueabihf"}. LLVM was not compiled with support for Arm(R)-based targets.
+输入数据batchsize=128的测试...
+加载 PyTorch 原始模型...
+加载 TVM 编译优化后的模型...
+成功加载并校准标签，共 50000 条记录
+--- 正在进行模型预热 (PyTorch & TVM) ---
+--- 预热完成 ---
+
+==================================================
+🚀 开始执行实验: PYTORCH 模型推理测试
+==================================================
+[Perf] 正在将 perf 挂载至当前主进程 (PID: 1114153)...
+[Perf] 挂载成功！硬件计数指标将输出至 ./Results/Pytorch_and_Tvm/Perf/perf_report_pytorch_128.txt
+

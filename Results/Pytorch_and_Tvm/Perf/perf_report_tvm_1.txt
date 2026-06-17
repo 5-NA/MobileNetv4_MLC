@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '82895':
+
+     15,986,607.39 msec task-clock                #    1.994 CPUs utilized          
+28,645,418,947,090      cycles                    #    1.792 GHz                      (58.33%)
+29,469,212,916,137      instructions              #    1.03  insn per cycle           (58.33%)
+12,765,766,714,953      cache-references          #  798.529 M/sec                    (58.33%)
+   598,115,282,629      cache-misses              #    4.685 % of all cache refs      (58.33%)
+12,766,234,154,502      L1-dcache-loads           #  798.558 M/sec                    (58.34%)
+   598,101,816,942      L1-dcache-load-misses     #    4.69% of all L1-dcache accesses  (58.33%)
+
+    8017.510513864 seconds time elapsed
+

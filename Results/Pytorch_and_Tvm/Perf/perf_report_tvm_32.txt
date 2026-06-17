@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '411039':
+
+     16,300,489.18 msec task-clock                #    1.989 CPUs utilized          
+29,224,705,568,747      cycles                    #    1.793 GHz                      (58.33%)
+36,663,854,890,494      instructions              #    1.25  insn per cycle           (58.33%)
+16,256,807,838,427      cache-references          #  997.320 M/sec                    (58.33%)
+   692,745,511,737      cache-misses              #    4.261 % of all cache refs      (58.33%)
+16,254,706,418,332      L1-dcache-loads           #  997.191 M/sec                    (58.33%)
+   692,760,871,340      L1-dcache-load-misses     #    4.26% of all L1-dcache accesses  (58.34%)
+
+    8193.458897003 seconds time elapsed
+

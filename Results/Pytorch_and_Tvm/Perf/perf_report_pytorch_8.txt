@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '225756':
+
+     52,020,485.05 msec task-clock                #    2.560 CPUs utilized          
+87,290,560,789,369      cycles                    #    1.678 GHz                      (86.97%)
+76,853,656,649,822      instructions              #    0.88  insn per cycle           (86.97%)
+23,120,854,552,141      cache-references          #  444.457 M/sec                    (86.97%)
+ 1,409,822,930,516      cache-misses              #    6.098 % of all cache refs      (86.97%)
+23,119,704,283,396      L1-dcache-loads           #  444.435 M/sec                    (86.97%)
+ 1,409,792,027,665      L1-dcache-load-misses     #    6.10% of all L1-dcache accesses  (86.97%)
+
+   20320.135091755 seconds time elapsed
+

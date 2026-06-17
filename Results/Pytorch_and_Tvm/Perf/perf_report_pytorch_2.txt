@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '134741':
+
+     62,121,149.65 msec task-clock                #    2.765 CPUs utilized          
+103,350,949,188,404      cycles                    #    1.664 GHz                      (89.86%)
+111,485,175,541,895      instructions              #    1.08  insn per cycle           (89.86%)
+29,285,009,005,388      cache-references          #  471.418 M/sec                    (89.86%)
+ 1,310,003,088,661      cache-misses              #    4.473 % of all cache refs      (89.86%)
+29,284,096,887,877      L1-dcache-loads           #  471.403 M/sec                    (89.86%)
+ 1,309,937,386,029      L1-dcache-load-misses     #    4.47% of all L1-dcache accesses  (89.86%)
+
+   22464.106257276 seconds time elapsed
+

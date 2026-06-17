@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '407474':
+
+     26,030,446.94 msec task-clock                #    3.765 CPUs utilized          
+42,695,890,233,718      cycles                    #    1.640 GHz                    
+32,827,230,729,656      instructions              #    0.77  insn per cycle         
+12,017,989,033,909      cache-references          #  461.690 M/sec                  
+   511,723,757,178      cache-misses              #    4.258 % of all cache refs    
+12,017,989,033,909      L1-dcache-loads           #  461.690 M/sec                  
+   511,723,757,178      L1-dcache-load-misses     #    4.26% of all L1-dcache accesses
+
+    6914.495483930 seconds time elapsed
+

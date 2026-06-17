@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '421995':
+
+     25,283,519.20 msec task-clock                #    3.687 CPUs utilized          
+41,386,950,927,564      cycles                    #    1.637 GHz                    
+30,594,914,506,014      instructions              #    0.74  insn per cycle         
+10,935,755,346,972      cache-references          #  432.525 M/sec                  
+   497,362,549,306      cache-misses              #    4.548 % of all cache refs    
+10,935,755,346,972      L1-dcache-loads           #  432.525 M/sec                  
+   497,362,549,306      L1-dcache-load-misses     #    4.55% of all L1-dcache accesses
+
+    6858.347203775 seconds time elapsed
+

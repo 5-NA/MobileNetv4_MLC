@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '268104':
+
+     48,200,712.92 msec task-clock                #    2.533 CPUs utilized          
+81,382,839,400,596      cycles                    #    1.688 GHz                      (86.20%)
+67,558,896,124,430      instructions              #    0.83  insn per cycle           (86.20%)
+21,581,238,822,079      cache-references          #  447.737 M/sec                    (86.20%)
+ 1,469,928,946,005      cache-misses              #    6.811 % of all cache refs      (86.20%)
+21,582,807,309,738      L1-dcache-loads           #  447.769 M/sec                    (86.20%)
+ 1,469,880,820,199      L1-dcache-load-misses     #    6.81% of all L1-dcache accesses  (86.20%)
+
+   19031.952851867 seconds time elapsed
+

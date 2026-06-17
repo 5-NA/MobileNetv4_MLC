@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '448889':
+
+     45,179,143.12 msec task-clock                #    2.463 CPUs utilized          
+77,213,040,734,989      cycles                    #    1.709 GHz                      (83.71%)
+58,209,340,537,119      instructions              #    0.75  insn per cycle           (83.71%)
+20,684,817,092,339      cache-references          #  457.840 M/sec                    (83.71%)
+ 1,434,791,965,422      cache-misses              #    6.936 % of all cache refs      (83.71%)
+20,683,989,502,234      L1-dcache-loads           #  457.822 M/sec                    (83.70%)
+ 1,434,769,728,362      L1-dcache-load-misses     #    6.94% of all L1-dcache accesses  (83.71%)
+
+   18344.544852219 seconds time elapsed
+

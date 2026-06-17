@@ -1,0 +1,13 @@
+[sudo] user 的密码： 
+ Performance counter stats for process id '411039':
+
+     45,283,338.16 msec task-clock                #    2.498 CPUs utilized          
+77,062,930,177,459      cycles                    #    1.702 GHz                      (85.00%)
+61,371,490,507,585      instructions              #    0.80  insn per cycle           (85.00%)
+21,220,820,529,308      cache-references          #  468.623 M/sec                    (85.00%)
+ 1,506,916,732,667      cache-misses              #    7.101 % of all cache refs      (85.00%)
+21,220,691,370,151      L1-dcache-loads           #  468.620 M/sec                    (85.00%)
+ 1,506,993,569,960      L1-dcache-load-misses     #    7.10% of all L1-dcache accesses  (85.00%)
+
+   18131.158929820 seconds time elapsed
+

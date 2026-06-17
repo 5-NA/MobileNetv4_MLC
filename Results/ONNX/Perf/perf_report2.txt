@@ -1,0 +1,13 @@
+
+ Performance counter stats for process id '265774':
+
+     36,599,951.19 msec task-clock                #    3.807 CPUs utilized          
+60,324,172,722,869      cycles                    #    1.648 GHz                    
+54,863,222,050,182      instructions              #    0.91  insn per cycle         
+20,732,758,242,305      cache-references          #  566.470 M/sec                  
+   649,837,550,037      cache-misses              #    3.134 % of all cache refs    
+20,732,758,242,305      L1-dcache-loads           #  566.470 M/sec                  
+   649,837,550,037      L1-dcache-load-misses     #    3.13% of all L1-dcache accesses
+
+    9614.201612695 seconds time elapsed
+

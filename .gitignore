@@ -13,6 +13,9 @@ data/
 images/
 *.bin
 mobilenetv4_conv_medium.e500_r224_in1k/
+ImageNet/
+ILSVRC2012_devkit_t12.tar.gz
+ILSVRC2012_img_val.tar
 
 # IDE 配置文件
 .vscode/
